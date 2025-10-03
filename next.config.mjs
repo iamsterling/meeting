@@ -3,7 +3,11 @@ import { withPayload } from '@payloadcms/next/withPayload'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Your Next.js config here
+  experimental: {
+    authInterrupts: true,
+  },
   webpack: (webpackConfig) => {
+    webpackConfig.externals = [...(webpackConfig.externals || []), 'ffmpeg-static']
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
       '.js': ['.ts', '.tsx', '.js', '.jsx'],
